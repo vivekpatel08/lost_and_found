@@ -78,7 +78,7 @@ def main() -> None:
                 )
                 .properties(height=260)
             )
-            st.altair_chart(donut, use_container_width=True)
+            st.altair_chart(donut, width="stretch")
 
     with c_chart2:
         with st.container(border=True):
@@ -98,7 +98,7 @@ def main() -> None:
                 )
                 .properties(height=260)
             )
-            st.altair_chart(bar, use_container_width=True)
+            st.altair_chart(bar, width="stretch")
 
     st.subheader("Recent Item Reports")
     for item in recent_items:

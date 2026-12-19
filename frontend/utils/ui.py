@@ -94,13 +94,13 @@ def render_report_item_page(item_type: str) -> None:
                 "Upload Item Image (Optional, Max 5 MB)",
                 type=["png", "jpg", "jpeg", "webp"],
             )
-            submitted = st.form_submit_button(cfg["submit_label"], type="primary", use_container_width=True)
+            submitted = st.form_submit_button(cfg["submit_label"], type="primary", width="stretch")
 
     with col_preview:
         with st.container(border=True):
             st.subheader("🖼️ Image Preview")
             if uploaded_image is not None:
-                st.image(uploaded_image, caption=uploaded_image.name, use_container_width=True)
+                st.image(uploaded_image, caption=uploaded_image.name, width="stretch")
             else:
                 st.info("Upload an image in the form to preview it here before submitting.")
             st.caption("Tip: Clear daylight photos help students recognize items faster.")
@@ -147,7 +147,7 @@ def render_report_item_page(item_type: str) -> None:
             c_img, c_info, c_act = st.columns([1, 3, 1])
             with c_img:
                 if item.get("image_url"):
-                    st.image(item["image_url"], use_container_width=True)
+                    st.image(item["image_url"], width="stretch")
                 else:
                     st.caption("No image")
             with c_info:
@@ -158,7 +158,7 @@ def render_report_item_page(item_type: str) -> None:
                     st.badge(item[cfg["date_field"]], icon="📅", color="orange")
                 st.write(item["description"])
             with c_act:
-                if st.button("Delete", key=f"del_{item_type}_{item['id']}", type="secondary", use_container_width=True):
+                if st.button("Delete", key=f"del_{item_type}_{item['id']}", type="secondary", width="stretch"):
                     del_res = api_delete_item(token, item_type=item_type, item_id=item["id"])
                     if del_res["ok"]:
                         st.success("Report deleted.")
@@ -189,7 +189,7 @@ def render_item_card(item: dict[str, Any], show_reporter: bool = True) -> None:
         col_img, col_details = st.columns([1, 2], gap="medium")
         with col_img:
             if item.get("image_url"):
-                st.image(item["image_url"], use_container_width=True)
+                st.image(item["image_url"], width="stretch")
             else:
                 st.info("📷 No photo uploaded")
 

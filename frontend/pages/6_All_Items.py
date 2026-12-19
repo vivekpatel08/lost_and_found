@@ -77,7 +77,7 @@ def main() -> None:
                 "reporter_name": "Reported By",
             }
         )
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width="stretch", hide_index=True)
     else:
         for idx in range(0, len(items), 2):
             cols = st.columns(2, gap="medium")

@@ -28,7 +28,7 @@ def main() -> None:
     render_auth_sidebar()
 
     if HERO_BANNER_PATH.exists():
-        st.image(str(HERO_BANNER_PATH), use_container_width=True)
+        st.image(str(HERO_BANNER_PATH), width="stretch")
     else:
         st.title("🔎 CampusFind – Smart Lost & Found Management System")
 

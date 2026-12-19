@@ -36,7 +36,7 @@ def main() -> None:
     with st.form("student_login_form"):
         email = st.text_input("College Email", placeholder="student@college.edu")
         password = st.text_input("Password", type="password", placeholder="Enter your password")
-        submitted = st.form_submit_button("Login", type="primary", use_container_width=True)
+        submitted = st.form_submit_button("Login", type="primary", width="stretch")
 
     if submitted:
         if not email.strip() or not password:

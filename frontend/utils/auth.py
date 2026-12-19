@@ -96,7 +96,7 @@ def render_auth_sidebar() -> None:
             st.page_link("pages/6_All_Items.py", label="All Items & Search", icon="🗂️")
             st.page_link("pages/7_My_Reports.py", label="My Reports", icon="📝")
             st.divider()
-            if st.button("Logout", type="primary", use_container_width=True):
+            if st.button("Logout", type="primary", width="stretch"):
                 logout_user()
                 st.rerun()
         else:

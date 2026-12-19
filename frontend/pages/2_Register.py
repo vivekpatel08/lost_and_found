@@ -49,7 +49,7 @@ def main() -> None:
         submitted = st.form_submit_button(
             "Create Account",
             type="primary",
-            use_container_width=True,
+            width="stretch",
         )
 
     if submitted:

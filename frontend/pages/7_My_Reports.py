@@ -144,7 +144,7 @@ def main() -> None:
                 "Delete Report",
                 key=f"my_del_{item_type}_{item['id']}",
                 type="secondary",
-                use_container_width=True,
+                width="stretch",
             ):
                 del_res = api_delete_item(token, item_type=item_type, item_id=item["id"])
                 if del_res["ok"]:
