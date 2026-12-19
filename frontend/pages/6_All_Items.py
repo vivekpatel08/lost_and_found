@@ -18,6 +18,7 @@ def main() -> None:
     render_auth_sidebar()
     token, _ = require_auth()
 
+    st.badge("CAMPUS DIRECTORY", icon="🗂️", color="violet")
     st.title("🗂️ All Lost & Found Items")
     st.caption("Browse reported belongings across campus or filter by name, category, location, and status.")
     st.divider()

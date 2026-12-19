@@ -99,6 +99,7 @@ def main() -> None:
     render_auth_sidebar()
     token, _ = require_auth()
 
+    st.badge("PERSONAL REPORTS", icon="📝", color="orange")
     st.title("📝 My Reports")
     st.caption("View details, update information, or delete your submitted lost and found reports.")
     st.divider()

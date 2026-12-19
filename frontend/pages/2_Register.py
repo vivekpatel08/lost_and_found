@@ -22,6 +22,7 @@ def main() -> None:
     init_auth_state()
     render_auth_sidebar()
 
+    st.badge("NEW ACCOUNT", icon="📝", color="green")
     st.title("📝 Student Registration")
     st.caption("Create your CampusFind account to report lost or found belongings.")
     st.divider()

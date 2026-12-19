@@ -1,9 +1,12 @@
 """Streamlit session management and authentication helpers for CampusFind."""
+from pathlib import Path
 from typing import Any
 
 import streamlit as st
 
 from utils.api import API_BASE_URL, api_logout
+
+LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "logo.png"
 
 
 def init_auth_state() -> None:
@@ -68,19 +71,23 @@ def require_auth() -> tuple[str, dict[str, Any]]:
 
 
 def render_auth_sidebar() -> None:
-    """Render CampusFind sidebar branding, auth status, and logout action."""
+    """Render CampusFind sidebar logo, branding, auth status, and navigation."""
     init_auth_state()
+    if LOGO_PATH.exists():
+        st.logo(str(LOGO_PATH), size="large")
+
     with st.sidebar:
         st.title("🔎 CampusFind")
-        st.caption("Smart Campus Lost & Found System")
+        st.caption("Smart Campus Lost & Found")
         st.divider()
 
         if is_authenticated():
             user = get_current_user() or {}
-            st.success(f"Signed in as **{user.get('full_name', 'Student')}**")
+            st.badge("ACTIVE STUDENT", icon="✅", color="green")
+            st.markdown(f"### {user.get('full_name', 'Student')}")
             st.caption(user.get("email", ""))
             if user.get("contact_number"):
-                st.caption(f"Contact: {user['contact_number']}")
+                st.caption(f"📞 {user['contact_number']}")
             st.divider()
             st.page_link("app.py", label="Home", icon="🏠")
             st.page_link("pages/3_Dashboard.py", label="Dashboard", icon="📊")
@@ -89,11 +96,13 @@ def render_auth_sidebar() -> None:
             st.page_link("pages/6_All_Items.py", label="All Items & Search", icon="🗂️")
             st.page_link("pages/7_My_Reports.py", label="My Reports", icon="📝")
             st.divider()
-            if st.button("Logout", use_container_width=True):
+            if st.button("Logout", type="primary", use_container_width=True):
                 logout_user()
                 st.rerun()
         else:
-            st.info("Not signed in")
+            st.badge("GUEST MODE", icon="🔒", color="orange")
+            st.info("Sign in with your college email to report or browse items.")
+            st.page_link("app.py", label="Home", icon="🏠")
             st.page_link("pages/1_Login.py", label="Student Login", icon="🔐")
             st.page_link("pages/2_Register.py", label="Student Register", icon="📝")
 

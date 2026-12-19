@@ -22,6 +22,7 @@ def main() -> None:
     init_auth_state()
     render_auth_sidebar()
 
+    st.badge("STUDENT PORTAL", icon="🔐", color="blue")
     st.title("🔐 Student Login")
     st.caption("Sign in with your college email and password to report or manage items.")
     st.divider()

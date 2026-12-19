@@ -16,6 +16,8 @@ from utils.auth import render_auth_sidebar, require_auth
 REPORT_CONFIGS: dict[str, dict[str, str]] = {
     "lost": {
         "title": "📢 Report a Lost Item",
+        "badge_label": "LOST ITEM REPORT",
+        "badge_color": "red",
         "subtitle": "Share clear details and a photo so anyone who finds your belonging can identify it.",
         "date_field": "lost_date",
         "date_label": "Lost Date *",
@@ -29,6 +31,8 @@ REPORT_CONFIGS: dict[str, dict[str, str]] = {
     },
     "found": {
         "title": "🤝 Report a Found Item",
+        "badge_label": "FOUND ITEM REPORT",
+        "badge_color": "green",
         "subtitle": "Log an item you discovered on campus so its rightful owner can recognize and claim it.",
         "date_field": "found_date",
         "date_label": "Found Date *",
@@ -49,6 +53,7 @@ def render_report_item_page(item_type: str) -> None:
     render_auth_sidebar()
     token, _ = require_auth()
 
+    st.badge(cfg["badge_label"], color=cfg["badge_color"])  # type: ignore[arg-type]
     st.title(cfg["title"])
     st.caption(cfg["subtitle"])
     st.divider()
@@ -92,11 +97,13 @@ def render_report_item_page(item_type: str) -> None:
             submitted = st.form_submit_button(cfg["submit_label"], type="primary", use_container_width=True)
 
     with col_preview:
-        st.subheader("Image Preview")
-        if uploaded_image is not None:
-            st.image(uploaded_image, caption=uploaded_image.name, use_container_width=True)
-        else:
-            st.info("Upload an image in the form to preview it here before submitting.")
+        with st.container(border=True):
+            st.subheader("🖼️ Image Preview")
+            if uploaded_image is not None:
+                st.image(uploaded_image, caption=uploaded_image.name, use_container_width=True)
+            else:
+                st.info("Upload an image in the form to preview it here before submitting.")
+            st.caption("Tip: Clear daylight photos help students recognize items faster.")
 
     if submitted:
         if not item_name.strip() or not description.strip() or not report_location.strip():
@@ -144,9 +151,12 @@ def render_report_item_page(item_type: str) -> None:
                 else:
                     st.caption("No image")
             with c_info:
-                st.markdown(f"**{item['item_name']}** · `{item['category_name']}`")
+                st.markdown(f"**{item['item_name']}**")
+                with st.container(horizontal=True):
+                    st.badge(item["category_name"], icon="🏷️", color="violet")
+                    st.badge(item[cfg["location_field"]], icon="📍", color="blue")
+                    st.badge(item[cfg["date_field"]], icon="📅", color="orange")
                 st.write(item["description"])
-                st.caption(f"📍 {item[cfg['location_field']]}  |  📅 {item[cfg['date_field']]}")
             with c_act:
                 if st.button("Delete", key=f"del_{item_type}_{item['id']}", type="secondary", use_container_width=True):
                     del_res = api_delete_item(token, item_type=item_type, item_id=item["id"])
@@ -158,35 +168,36 @@ def render_report_item_page(item_type: str) -> None:
 
 
 def render_item_card(item: dict[str, Any], show_reporter: bool = True) -> None:
-    """Render a clean, consistent card for a normalized Lost or Found item."""
+    """Render a vibrant, consistent card for a normalized Lost or Found item."""
     is_lost = item.get("status") == "LOST"
-    badge_text = "🔴 LOST" if is_lost else "🟢 FOUND"
 
     with st.container(border=True):
-        col_top_left, col_top_right = st.columns([3, 1])
+        col_top_left, col_top_right = st.columns([4, 1])
         with col_top_left:
-            st.subheader(item.get("item_name", "Unnamed Item"))
+            st.markdown(f"### {item.get('item_name', 'Unnamed Item')}")
         with col_top_right:
             if is_lost:
-                st.error(badge_text)
+                st.badge("LOST", icon="🔴", color="red")
             else:
-                st.success(badge_text)
+                st.badge("FOUND", icon="🟢", color="green")
+
+        with st.container(horizontal=True):
+            st.badge(item.get("category_name", "Other"), icon="🏷️", color="violet")
+            st.badge(item.get("location", "Campus"), icon="📍", color="blue")
+            st.badge(item.get("event_date", "-"), icon="📅", color="orange")
 
         col_img, col_details = st.columns([1, 2], gap="medium")
         with col_img:
             if item.get("image_url"):
                 st.image(item["image_url"], use_container_width=True)
             else:
-                st.info("No photo uploaded")
+                st.info("📷 No photo uploaded")
 
         with col_details:
-            st.markdown(f"**Category:** `{item.get('category_name', 'N/A')}`")
-            st.markdown(f"**Location:** {item.get('location', '-')}")
-            st.markdown(f"**Date:** {item.get('event_date', '-')}")
             st.write(item.get("description", ""))
             if show_reporter:
                 contact = item.get("reporter_contact") or "Not provided"
-                st.caption(
-                    f"Reported by **{item.get('reporter_name', 'Student')}** "
-                    f"({item.get('reporter_email', '')}) · Contact: {contact}"
+                st.info(
+                    f"👤 **{item.get('reporter_name', 'Student')}** · "
+                    f"✉️ {item.get('reporter_email', '')} · 📞 {contact}"
                 )
